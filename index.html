@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pagJ7U/SVV1ZQpFI2QsDM8dTtzfsG0wZBvkENHbdpzs='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IZEL9JV3YsEk9+VaLZwsGZOq5VtdXHnDvdBA49uKrZQ=' 'sha256-6lP3wCiKYc5eqIEQXmvYsdm1KR8yTGG1bGmbkJpOHWA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{color-scheme:dark}</style>
+<meta name="description" content="Portfolio de Juana Laborde, Product Manager en Mendoza, Argentina. Casos de estudio, trayectoria y contacto.">
+<link rel="canonical" href="https://juanitalaborde.github.io/">
+<link rel="alternate" hreflang="es" href="https://juanitalaborde.github.io/">
+<link rel="alternate" hreflang="en" href="https://juanitalaborde.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://juanitalaborde.github.io/">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{color-scheme:dark}
+.lang{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(14px,env(safe-area-inset-right,0px));display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,244,251,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:700 .78rem/1 "DM Sans",system-ui,sans-serif}
+.lang a{color:#fff4fb;text-decoration:none;padding:.5rem .7rem;border-radius:999px;opacity:.75}
+.lang a[aria-current="true"]{background:#ff5cb8;color:#1a0a1f;opacity:1}
+.lang a:focus-visible{outline:2px solid #ff5cb8;outline-offset:2px}</style>
 <title>Juana Laborde · Product Manager</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -255,6 +264,7 @@ html.framed body{display:none}
 
 </head>
 <body>
+<div class="lang" role="group" aria-label="Idioma / Language"><a href="./" hreflang="es" lang="es" data-lang="es" aria-current="true">ES</a><a href="en/" hreflang="en" lang="en" data-lang="en">EN</a></div>
 <nav class="dock" aria-label="Secciones">
   <a href="#casos">Casos</a><a href="#frontend">Frontend</a><a href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a>
 </nav>
@@ -543,11 +553,12 @@ Todos los flujos incorporaron el desarrollo de roles de carga y aprobación, un 
   var btn=document.getElementById('copy-mail');
   if(btn){
     var label=btn.querySelector('span')||btn;
+    var en=(d.lang||'').indexOf('en')===0;
     var select=function(){
-      try{var r=document.createRange();r.selectNode(mt);var s=window.getSelection();s.removeAllRanges();s.addRange(r);label.textContent='Seleccionado';}catch(e){}
+      try{var r=document.createRange();r.selectNode(mt);var s=window.getSelection();s.removeAllRanges();s.addRange(r);label.textContent=en?'Selected':'Seleccionado';}catch(e){}
     };
     btn.addEventListener('click',function(){
-      try{navigator.clipboard.writeText(mail).then(function(){label.textContent='Copiado';},select);}catch(e){select();}
+      try{navigator.clipboard.writeText(mail).then(function(){label.textContent=en?'Copied':'Copiado';},select);}catch(e){select();}
     });
   }
   var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -604,6 +615,12 @@ Todos los flujos incorporaron el desarrollo de roles de carga y aprobación, un 
   update();
 })();
 </script>
+<script>(function(){try{
+var L=document.querySelector('.lang');if(!L){return;}
+L.addEventListener('click',function(e){var a=e.target.closest('a[data-lang]');if(a){try{localStorage.setItem('lang',a.getAttribute('data-lang'));}catch(x){}}});
+if(document.documentElement.lang==='es'){var p=null;try{p=localStorage.getItem('lang');}catch(x){}
+if(p==='en'||(!p&&/^en/i.test(navigator.language||''))){location.replace('en/');}}
+}catch(e){}})();</script>
 
 </body>
 </html>
